@@ -1,0 +1,170 @@
+:root {
+  --ink: #16323f;
+  --paper: #fdf6e3;
+  --accent: #e4572e;
+  --teal: #177e89;
+  --gold: #f2b705;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0d2b3a 0%, #123a4d 60%, #0a2230 100%);
+  color: var(--paper);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 12px 14px;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 4px 10px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 20px;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.stat { display: flex; flex-direction: column; line-height: 1.05; }
+.stat .k { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #9fd3dd; }
+.stat .v { font-size: 18px; font-weight: 700; }
+
+#btn-sound {
+  margin-left: auto;
+  background: rgba(253, 246, 227, 0.12);
+  color: var(--paper);
+  border: 1px solid rgba(253, 246, 227, 0.4);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+#btn-sound:hover { background: rgba(253, 246, 227, 0.25); }
+
+#stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(242, 183, 5, 0.25);
+}
+
+canvas#cv { display: block; width: 100%; height: auto; background: #7ec8e3; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 34, 48, 0.45);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+
+.card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 26px 30px;
+  max-width: 620px;
+  width: min(92%, 620px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+.card.wide { max-width: 720px; width: min(94%, 720px); text-align: left; }
+.card h1 { margin: 0 0 4px; font-size: 40px; color: var(--accent); letter-spacing: 1px; }
+.card h2 { margin: 0 0 10px; color: var(--teal); }
+.card .tag { margin: 0 0 14px; font-style: italic; color: #4c6a76; }
+.card .how { text-align: left; margin: 0 auto 16px; max-width: 520px; line-height: 1.45; }
+.card .how li { margin-bottom: 6px; }
+.card .keys { font-size: 12px; color: #6b8794; margin: 10px 0 0; }
+
+.card button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a93c1d;
+}
+.card button:hover { filter: brightness(1.07); }
+.card button:active { transform: translateY(2px); box-shadow: 0 2px 0 #a93c1d; }
+
+#log-rows { max-height: 320px; overflow: auto; margin-bottom: 10px; }
+.log-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 10px;
+  padding: 6px 8px;
+  border-bottom: 1px dashed #d8cfae;
+  font-size: 14px;
+}
+.log-row .rarity { font-weight: 700; }
+#log-total { font-weight: 700; margin-bottom: 14px; color: var(--teal); }
+.log-empty { color: #6b8794; font-style: italic; }
+
+#shop-summary { line-height: 1.5; }
+.shop-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 8px;
+  border-bottom: 1px dashed #d8cfae;
+}
+.shop-item .name { font-weight: 700; }
+.shop-item .desc { font-size: 13px; color: #4c6a76; }
+.shop-item button { padding: 8px 16px; font-size: 14px; }
+.shop-item button:disabled { background: #b9b29a; box-shadow: 0 4px 0 #8f8972; cursor: default; }
+
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  transform: translateX(-50%);
+  background: rgba(22, 50, 63, 0.92);
+  color: var(--paper);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  max-width: 80%;
+}
+#toast.hidden { display: none; }
+
+#bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px 0;
+  font-size: 15px;
+}
+
+/* screenshot mode (?scene=...): canvas alone fills the frame */
+body.shot { background: #0a2230; }
+body.shot #wrap { max-width: none; padding: 0; }
+body.shot #hud, body.shot #bar { display: none; }
+body.shot #stage { border-radius: 0; box-shadow: none; }
+body.shot canvas#cv { width: 1280px; height: 800px; }
+#hint { color: #ffe9a8; font-weight: 700; }
+#depth-read { color: #9fd3dd; }

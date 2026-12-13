@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfin Cove — a dawn-to-dusk fishing game</title>
+<meta name="description" content="Cast into the Shallows, Mid-water or Deep Cove, hook on the plunge, and reel against the tension needle. Eight species, a catch log, and a dusk shop.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="hud">
+    <div class="brand">EMBERFIN&nbsp;COVE</div>
+    <div class="stat"><span class="k">Day</span><span class="v" id="h-day">1</span></div>
+    <div class="stat"><span class="k">Time</span><span class="v" id="h-clock">06:00</span></div>
+    <div class="stat"><span class="k">Caught</span><span class="v" id="h-caught">0</span></div>
+    <div class="stat"><span class="k">Coins</span><span class="v" id="h-coins">0</span></div>
+    <div class="stat"><span class="k">Rod</span><span class="v" id="h-rod">Bamboo</span></div>
+    <div class="stat"><span class="k">Bait</span><span class="v" id="h-bait">Worms</span></div>
+    <button id="btn-sound" type="button">Sound: on</button>
+  </header>
+
+  <section id="stage">
+    <canvas id="cv" width="1280" height="800"></canvas>
+
+    <div id="overlay-title" class="overlay">
+      <div class="card">
+        <h1>Emberfin Cove</h1>
+        <p class="tag">One pier, one rod, and a whole day of fish that get bolder as the sun climbs.</p>
+        <ol class="how">
+          <li><b>Hold</b> mouse or Space to charge the cast, <b>release</b> to throw. Farther casts reach deeper, richer water.</li>
+          <li>Watch the bobber. When it plunges and the <b>!</b> flashes, click or press Space at once to hook the fish.</li>
+          <li>While reeling, <b>hold</b> to pull and <b>release</b> to ease off. Keep the tension needle inside the green band — red means the line is about to snap.</li>
+          <li>Every catch is weighed, logged and paid in coins. At dusk the shop opens: better rods, richer bait, a bigger creel.</li>
+        </ol>
+        <button id="btn-start" type="button">Cast off — start Day 1</button>
+        <p class="keys">Mouse / Space: cast · hook · reel &nbsp;|&nbsp; L: catch log &nbsp;|&nbsp; P: pause</p>
+      </div>
+    </div>
+
+    <div id="overlay-log" class="overlay hidden">
+      <div class="card wide">
+        <h2>Catch log</h2>
+        <div id="log-rows"></div>
+        <div id="log-total"></div>
+        <button id="btn-log-close" type="button">Back to the pier</button>
+      </div>
+    </div>
+
+    <div id="overlay-shop" class="overlay hidden">
+      <div class="card wide">
+        <h2 id="shop-title">Dusk shop</h2>
+        <p id="shop-summary"></p>
+        <div id="shop-items"></div>
+        <button id="btn-shop-done" type="button">Start the next day</button>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </section>
+
+  <footer id="bar">
+    <span id="hint">Hold to charge the cast…</span>
+    <span id="depth-read"></span>
+  </footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
